@@ -15,11 +15,13 @@ interface Props {
 
 const {
   title = site.name,
-  description = site.description,
+  description = Astro.props.lang === "en" ? "Cashkhak for iPhone. Compare the cashback rates you save for each card." : "Сравнивайте кэшбэк по картам на iPhone. Импортируйте категории со скриншота и смотрите проценты в виджете.",
   lang = "ru",
   currentPath = "/"
 } = Astro.props;
-const canonicalTitle = title === site.name ? title : `${title} — ${site.name}`;
+const url = new URL(withBase(currentPath), Astro.site);
+const campaign = new URL(site.appStoreUrl(lang)).searchParams;
+const canonicalTitle = title === site.name ? site.description : `${title} — ${site.name}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,6 +30,13 @@ const canonicalTitle = title === site.name ? title : `${title} — ${site.name}`
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#09bcb0" />
     <meta name="description" content={description} />
+    <meta name="apple-itunes-app" content={`app-id=6802810869, affiliate-data=${campaign}`} />
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={canonicalTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(withBase("/cashkhak-share.jpg"), Astro.site)} />
+    <meta property="og:locale" content={lang === "ru" ? "ru_RU" : "en_US"} />
     <title>{canonicalTitle}</title>
     <link rel="icon" href={withBase("/cashkhak-app-icon.png")} type="image/png" />
   </head>

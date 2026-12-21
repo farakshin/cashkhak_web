@@ -21,46 +21,69 @@ export const featuresEn = [
     number: "04",
     icon: "⌕",
     title: "MCC reference",
-    text: "Look up a merchant category code and understand which card will work for a purchase."
+    text: "Look up the merchant category for a transaction code. Your bank determines eligibility."
   }
 ];
 
 export const faqEn = [
   {
-    question: "Do I need an account?",
-    answer: "No. Cashkhak works without an account or a server. Your cards and categories stay on your device."
+    "question": "Do I need an account?",
+    "answer": "No. Your saved cards, rates and preferences stay on your device. Card Offers in version 1.1.0 requires an internet connection."
   },
   {
-    question: "Which banks are supported?",
-    answer: "The directory includes around 60 Russian banks. You can also add another bank manually."
+    "question": "How do I start a new month?",
+    "answer": "Open a card, select the month, copy the previous month’s categories and check your rates. In 1.1.0, you can undo a replacement and track progress in My Cards → Update Categories."
   },
   {
-    question: "How does screenshot recognition work?",
-    answer: "The app uses Apple Vision Framework to find category names and percentages in a selected image. You can review and edit the result before saving it."
+    "question": "How do I add a widget?",
+    "answer": "Touch and hold the Home Screen, choose Add Widget, search for Кэшхак and pick a size. In 1.1.0, touch and hold the widget and choose Edit Widget to select Full, Compact or Tags."
   },
   {
-    question: "Does Cashkhak know each bank's terms?",
-    answer: "No. Cashkhak stores and organizes the terms you add. Check current loyalty program rules in your bank's official app."
+    "question": "How can I check screenshot recognition?",
+    "answer": "Choose a screenshot in the system picker. Review each row and correct any names or rates before saving."
   },
   {
-    question: "What devices are supported?",
-    answer: "Cashkhak is built for iPhone with iOS 17 or later. The widget comes in small, medium and large sizes."
+    "question": "How does Card Offers work in 1.1.0?",
+    "answer": "This separate catalog lists debit cards for Russia. The developer may receive a referral fee when you apply through a partner link and meet the offer conditions. The bank handles applications. Offers do not change your personal search results. Use the … menu to report an offer."
+  },
+  {
+    "question": "Why did my bank pay a different amount?",
+    "answer": "Cashkhak compares your entries. Check the transaction MCC, validity dates, exclusions and remaining limit with your bank."
+  },
+  {
+    "question": "Which devices are supported?",
+    "answer": "iPhone running iOS 17 or later. The app interface is in Russian."
   }
 ];
 
 export const privacySectionsEn = [
   {
-    title: "Data we process",
-    paragraphs: [
-      "Cashkhak does not require an account and does not collect personal data. Bank card names, cashback categories and settings are stored locally on the user's device.",
-      "When a user selects an image for recognition, the app receives only that image through Apple's PHPicker. It does not request full photo library access."
+    "title": "Your entries and the widget",
+    "paragraphs": [
+      "No account is required. Card labels, cashback categories, terms and settings are stored on your device. A local copy of earlier entries helps with recovery. The widget receives a snapshot for the current and next month through the shared app container. Entries can be visible on your Home Screen.",
+      "Edit or delete entries in the app. Deleting the app and its widgets removes their local data. Manage device backups separately in iOS settings."
     ]
   },
   {
-    title: "Data sharing",
-    paragraphs: [
-      "The app does not send user data to a server, use advertising networks or track users across apps and websites.",
-      "The widget receives only a local snapshot of the current month's data through the App Group so it can display it on the device."
+    "title": "Images and support requests",
+    "paragraphs": [
+      "The system picker shares the selected image with the app. Recognition runs on device without uploading the image or requesting access to the full photo library.",
+      "If you send an email, the recipient sees your sender address, comment, app and iOS versions in the draft and any rating you included. In 1.1.0, a recognition report includes the screenshot and the original recognition result in JSON. Hide balances, names and card details before selecting an image. Review all attachments before sending. If you use Share, your chosen service receives the files.",
+      "Support uses messages to respond and investigate issues. To request deletion of an email and attachments, write to farakshin@gmail.com from the sending address. Removing local entries does not recall messages."
+    ]
+  },
+  {
+    "title": "Card Offers in version 1.1.0",
+    "paragraphs": [
+      "Opening Card Offers or checking availability requests a catalog over HTTPS. The server receives technical request information including your IP address. Saved cards, personal categories and screenshots are excluded. Location permission is not required.",
+      "An affiliate link opens an external website. The partner and bank may receive offer and placement identifiers, a manually selected region code and web request data. They may attribute clicks and applications for referral fees. The bank handles applications under its own policies.",
+      "The reporting form receives a placement identifier and creative version. Include only information needed to review the issue."
+    ]
+  },
+  {
+    "title": "Website and App Store links",
+    "paragraphs": [
+      "GitHub Pages hosts this site and receives request information including your IP address. App Store links include a shared campaign label for the page language for Apple analytics. The label does not identify a visitor."
     ]
   },
   {
@@ -83,6 +106,12 @@ export const termsSectionsEn = [
       "Cashkhak is a reference app for keeping track of cashback categories and rates on bank cards. It helps users store and compare the information they add themselves."
     ]
   },
+  {
+  "title": "Card Offers in version 1.1.0",
+  "paragraphs": [
+    "This separate catalog lists debit cards for Russia. The developer may receive a referral fee when you apply through a partner link and meet the offer conditions. The bank handles applications. Offers do not change your personal search results. Use the … menu to report an offer."
+  ]
+},
   {
     title: "No financial advice",
     paragraphs: [

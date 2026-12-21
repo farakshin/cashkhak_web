@@ -1,28 +1,12 @@
 ---
-interface Props { compact?: boolean; }
-const { compact = false } = Astro.props;
+import { withBase } from "../lib/paths";
+const { lang = "ru" } = Astro.props;
 ---
-<div class:list={["phone-frame", { compact }]} aria-label="Предпросмотр приложения Кэшхак">
-  <div class="phone-island"></div>
-  <div class="phone-screen">
-    <div class="phone-status"><span>9:41</span><span>⌁ ◉ ▰</span></div>
-    <div class="phone-nav"><strong>Мои карты</strong><span>＋</span></div>
-    <div class="phone-month"><span>‹</span><strong>Март 2026</strong><span>›</span></div>
-    <div class="phone-card phone-card-blue">
-      <div class="phone-card-top"><span class="bank-logo">т</span><span class="phone-percent">5%</span></div>
-      <strong>Т-Банк</strong>
-      <div class="phone-tags"><span>Рестораны</span><span>АЗС</span><span>Такси</span></div>
-    </div>
-    <div class="phone-card phone-card-red">
-      <div class="phone-card-top"><span class="bank-logo">а</span><span class="phone-percent">4%</span></div>
-      <strong>Альфа-Банк</strong>
-      <div class="phone-tags"><span>Аптеки</span><span>Супермаркеты</span></div>
-    </div>
-    <div class="phone-card phone-card-green">
-      <div class="phone-card-top"><span class="bank-logo">с</span><span class="phone-percent">3%</span></div>
-      <strong>Сбер</strong>
-      <div class="phone-tags"><span>Транспорт</span><span>Кино</span></div>
-    </div>
-    <div class="phone-tabbar"><span class="selected">▦<small>Карты</small></span><span>⌕<small>Справочник MCC</small></span></div>
-  </div>
+<div class="phone-frame">
+  <img src={withBase("/search-110.webp")} width="804" height="1748" fetchpriority="high"
+    alt={lang === "ru" ? "Пример поиска по аптекам в Кэшхаке 1.1.0. Сохранённые ставки трёх карт — 10%, 7% и 5%." : "Cashkhak 1.1.0 example. Pharmacy search results show saved rates of 10%, 7% and 5%."} />
 </div>
+<style>
+  .phone-frame { padding: 3px; }
+  img { display: block; width: 100%; height: auto; border-radius: 34px; }
+</style>

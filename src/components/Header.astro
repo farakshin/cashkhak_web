@@ -28,7 +28,7 @@ const languageHref = withBase(languagePath);
     </nav>
     <div class="header-actions">
       <a class="language-link" href={languageHref}>{lang === "ru" ? "EN" : "RU"}</a>
-      <a class="button button-small button-dark header-cta" href={site.appStoreUrl}>
+      <a class="button button-small button-dark header-cta" href={site.appStoreUrl(lang)}>
         {lang === "ru" ? "Скачать в App Store" : "Download on the App Store"}
       </a>
     </div>

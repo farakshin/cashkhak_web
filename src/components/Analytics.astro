@@ -5,7 +5,7 @@ import { withBase } from "../lib/paths";
 const { lang } = Astro.props as { lang: "ru" | "en" };
 const isRu = lang === "ru";
 const measurementId = "G-HE5C7VV1RF";
-const appStoreUrl = site.appStoreUrl;
+const appStoreUrl = site.appStoreUrl(lang);
 const cookiePath = withBase("/");
 const privacyUrl = withBase(isRu ? "/privacy.html" : "/en/privacy.html");
 ---
