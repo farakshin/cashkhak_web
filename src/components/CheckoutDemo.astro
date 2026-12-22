@@ -4,19 +4,19 @@ const en = Astro.props.lang === "en";
 const baseRate = 1;
 const rub = (amount: number) => amount.toLocaleString(en ? 'en-US' : 'ru-RU') + ' ₽';
 const scenes = [
-  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", card:en?"Green card, diamond":"Зелёная карта с ромбом", category:en?"Groceries":"Супермаркеты", rate:5, price:2000, color:"#0e994e", light:"#5fe38a", ink:"#ffffff", highlight:"#087843", wall:"#d9f6e5", extra:en?"Books 4%":"Книги 4%" },
-  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", card:en?"Yellow card, star":"Жёлтая карта со звездой", category:en?"Cafés":"Кафе", rate:7, price:600, color:"#f2bb09", light:"#ffe368", ink:"#172841", highlight:"#ffda38", wall:"#fff2c9", extra:en?"Taxi 5%":"Такси 5%" },
-  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", card:en?"Red card, circle":"Красная карта с кругом", category:en?"Toys":"Игрушки", rate:8, price:1500, color:"#e03237", light:"#ff8276", ink:"#ffffff", highlight:"#c62a32", wall:"#ffe1db", extra:en?"Travel 7%":"Поездки 7%" }
-].map(scene => {
+  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", category:en?"Groceries":"Супермаркеты", rate:5, price:2000, color:"#0e994e", light:"#5fe38a", ink:"#ffffff", highlight:"#087843", wall:"#d9f6e5", extra:en?"Books 4%":"Книги 4%" },
+  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", category:en?"Cafés":"Кафе", rate:7, price:600, color:"#f2bb09", light:"#ffe368", ink:"#172841", highlight:"#ffda38", wall:"#fff2c9", extra:en?"Taxi 5%":"Такси 5%" },
+  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", category:en?"Toys":"Игрушки", rate:8, price:1500, color:"#e03237", light:"#ff8276", ink:"#ffffff", highlight:"#c62a32", wall:"#ffe1db", extra:en?"Travel 7%":"Поездки 7%" }
+].map((scene, i) => {
+  const card = (en ? 'Bank ' : 'Банк ') + (i + 1);
   const reward = scene.price * scene.rate / 100;
   const base = scene.price * baseRate / 100;
   const gain = reward - base;
   const summary = en
-    ? `${scene.title}, ${scene.card}. Spend ${rub(scene.price)}. Estimated cashback at ${scene.rate}% is ${rub(reward)}, ${rub(gain)} more than at ${baseRate}%.`
-    : `${scene.title}, ${scene.card}. Покупка на ${rub(scene.price)}. Ожидаемый кэшбэк при ${scene.rate}% составит ${rub(reward)}. Это на ${rub(gain)} больше, чем при ${baseRate}%.`;
-  return { ...scene, reward, base, gain, summary };
+    ? `${scene.title}, ${card}. Spend ${rub(scene.price)}. Estimated cashback at ${scene.rate}% is ${rub(reward)}, ${rub(gain)} more than at ${baseRate}%.`
+    : `${scene.title}, ${card}. Покупка на ${rub(scene.price)}. Ожидаемый кэшбэк при ${scene.rate}% составит ${rub(reward)}. Это на ${rub(gain)} больше, чем при ${baseRate}%.`;
+  return { ...scene, card, reward, base, gain, summary };
 });
-const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-16-5-4-5Z","M-13 0a13 13 0 1 0 26 0 13 13 0 1 0-26 0"];
 ---
 <figure class="demo" data-demo data-scene="0" data-step="5" aria-label={en?"How to choose a card at checkout":"Как выбрать карту у кассы"}>
   <svg class="stage" viewBox="0 0 640 554" aria-hidden="true" fill="#112443" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +87,7 @@ const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-
           <path d="M649 361q-27-17-48-48c-15-17-41-20-79-11l-25 16 24 76q33 18 76 25l49 33Z" fill="url(#skin)"/>
           <g transform="rotate(-13 475 324)">
             <rect x="381" y="278" width="196" height="123" rx="15" fill="#102442" opacity=".18"/>
-            {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><path d={marks[i]} transform="translate(418 359) scale(1.4)" fill={s.ink}/><path d="M461 368h22m9 0h22" stroke={s.ink} opacity=".82" stroke-width="5" stroke-linecap="round"/></g>)}
+            {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><text x="395" y="376" font-size="37" font-weight="800" letter-spacing="-1" fill={s.ink}>{s.card}</text></g>)}
             <path d="M458 272q-4 68 119 83v-44q-75-3-69-39" fill="#fff" opacity=".14"/>
             <rect x="398" y="300" width="34" height="26" rx="6" fill="#ffe395"/><path d="M398 309h34m-34 9h34m-23-18v26m12-26v26" stroke="#b48141" fill="none"/>
             <path d="M534 298q9 8 0 16m6-21q13 13 0 26m7-31q19 18 0 36" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -129,8 +129,7 @@ const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-
     {scenes.map((s,i)=><g class={'entry s'+i} transform={`translate(30 ${112+i*125})`}>
       <rect width="246" height="116" rx="20" fill="#fff" stroke="#dce8ed" stroke-width="2"/>
       <rect x="10" y="9" width="56" height="34" rx="7" fill={`url(#paint${i})`}/>
-      <path d={marks[i]} transform="translate(28 26) scale(.72)" fill={s.ink}/>
-      <path d="M45 32h12" stroke={s.ink} stroke-width="3" stroke-linecap="round"/>
+      <text x="38" y="36" font-size="28" font-weight="800" fill={s.ink} text-anchor="middle">{i+1}</text>
       <text x="226" y="33" font-size="18" font-weight="600" text-anchor="end" fill="#536579">{s.extra}</text>
       <rect x="9" y="53" width="228" height="52" rx="11" fill="#edf2f6"/>
       <rect class="mark" x="9" y="53" width="228" height="52" rx="11" fill={s.highlight}/>
@@ -180,7 +179,7 @@ for(const demo of document.querySelectorAll<HTMLElement>('[data-demo]')){
   const toggle = demo.querySelector<HTMLButtonElement>('[data-toggle]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.documentElement.lang === 'en';
-  const durations = [600,1350,970,840,1150,4000];
+  const durations = [600,1350,1060,1250,950,4000];
   let scene = 0, step = 1, elapsed = 0, previous = 0, timer = 0;
   let paused = reduced.matches, visible = false;
   function paint() {
