@@ -1,14 +1,24 @@
 ---
 import { withBase } from "../lib/paths";
 const en = Astro.props.lang === "en";
+const baseRate = 1;
+const rub = (amount: number) => amount.toLocaleString(en ? 'en-US' : 'ru-RU') + ' ₽';
 const scenes = [
-  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", card:en?"Green card, diamond":"Зелёная карта с ромбом", category:en?"Groceries":"Супермаркеты", rate:5, color:"#0e994e", light:"#5fe38a", ink:"#ffffff", highlight:"#087843", wall:"#d9f6e5", extra:en?"Books 4%":"Книги 4%" },
-  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", card:en?"Yellow card, star":"Жёлтая карта со звездой", category:en?"Cafés":"Кафе", rate:7, color:"#f2bb09", light:"#ffe368", ink:"#172841", highlight:"#ffda38", wall:"#fff2c9", extra:en?"Taxi 5%":"Такси 5%" },
-  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", card:en?"Red card, circle":"Красная карта с кругом", category:en?"Toys":"Игрушки", rate:8, color:"#e03237", light:"#ff8276", ink:"#ffffff", highlight:"#c62a32", wall:"#ffe1db", extra:en?"Travel 7%":"Поездки 7%" }
-];
+  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", card:en?"Green card, diamond":"Зелёная карта с ромбом", category:en?"Groceries":"Супермаркеты", rate:5, price:2000, color:"#0e994e", light:"#5fe38a", ink:"#ffffff", highlight:"#087843", wall:"#d9f6e5", extra:en?"Books 4%":"Книги 4%" },
+  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", card:en?"Yellow card, star":"Жёлтая карта со звездой", category:en?"Cafés":"Кафе", rate:7, price:600, color:"#f2bb09", light:"#ffe368", ink:"#172841", highlight:"#ffda38", wall:"#fff2c9", extra:en?"Taxi 5%":"Такси 5%" },
+  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", card:en?"Red card, circle":"Красная карта с кругом", category:en?"Toys":"Игрушки", rate:8, price:1500, color:"#e03237", light:"#ff8276", ink:"#ffffff", highlight:"#c62a32", wall:"#ffe1db", extra:en?"Travel 7%":"Поездки 7%" }
+].map(scene => {
+  const reward = scene.price * scene.rate / 100;
+  const base = scene.price * baseRate / 100;
+  const gain = reward - base;
+  const summary = en
+    ? `${scene.title}, ${scene.card}. Spend ${rub(scene.price)}. Estimated cashback at ${scene.rate}% is ${rub(reward)}, ${rub(gain)} more than at ${baseRate}%.`
+    : `${scene.title}, ${scene.card}. Покупка на ${rub(scene.price)}. Ожидаемый кэшбэк при ${scene.rate}% составит ${rub(reward)}. Это на ${rub(gain)} больше, чем при ${baseRate}%.`;
+  return { ...scene, reward, base, gain, summary };
+});
 const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-16-5-4-5Z","M-13 0a13 13 0 1 0 26 0 13 13 0 1 0-26 0"];
 ---
-<figure class="demo" data-demo data-scene="0" data-step="1" aria-label={en?"How to choose a card at checkout":"Как выбрать карту у кассы"}>
+<figure class="demo" data-demo data-scene="0" data-step="5" aria-label={en?"How to choose a card at checkout":"Как выбрать карту у кассы"}>
   <svg class="stage" viewBox="0 0 640 554" aria-hidden="true" fill="#112443" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
@@ -28,60 +38,85 @@ const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-
         {Array.from({length:9},(_,j)=><path d={`M${239+j*46} 42h46v34a23 23 0 0 1-46 0Z`} fill={j%2?s.light:"#fff"}/>)}
         <ellipse cx="469" cy="332" rx="116" ry="12" fill={s.color} opacity=".13"/>
       </g>)}
-      <g class="place s0">
-        <g transform="translate(397 178) rotate(-23 17 75)">
-          <rect width="37" height="113" rx="19" fill="#de8323"/><rect width="31" height="108" rx="16" fill="#ffb747"/>
-          <path d="M5 31l22-9M5 52l22-9M5 73l22-9" stroke="#ffe0a2" stroke-width="8" stroke-linecap="round"/>
+      <g class="checkout">
+        <g class="place s0">
+          <g transform="translate(397 178) rotate(-23 17 75)">
+            <rect width="37" height="113" rx="19" fill="#de8323"/><rect width="31" height="108" rx="16" fill="#ffb747"/>
+            <path d="M5 31l22-9M5 52l22-9M5 73l22-9" stroke="#ffe0a2" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <path d="M487 253Q477 201 522 177Q535 213 487 253M494 254Q534 197 558 218Q552 253 494 254" fill="#2f9b62"/>
+          <path d="M486 246Q506 183 467 173Q446 194 486 246" fill="#65c85c"/>
+          <circle cx="442" cy="223" r="27" fill="#ed5040"/><path d="M443 206q-8-27-27-21 1 19 27 21" fill="#2a9159"/>
+          <path d="M389 234h147l-13 95H402Z" fill="url(#paper)"/><path d="M507 234h29l-13 95h-28Z" fill="#c57a31"/>
+          <path d="M423 249c0 52 54 52 54 0" fill="none" stroke="#9e6125" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="547" cy="307" r="24" fill="#ed5741"/><path d="M546 287q0-24 23-19-4 17-23 19" fill="#409452"/>
         </g>
-        <path d="M487 253Q477 201 522 177Q535 213 487 253M494 254Q534 197 558 218Q552 253 494 254" fill="#2f9b62"/>
-        <path d="M486 246Q506 183 467 173Q446 194 486 246" fill="#65c85c"/>
-        <circle cx="442" cy="223" r="27" fill="#ed5040"/><path d="M443 206q-8-27-27-21 1 19 27 21" fill="#2a9159"/>
-        <path d="M389 234h147l-13 95H402Z" fill="url(#paper)"/><path d="M507 234h29l-13 95h-28Z" fill="#c57a31"/>
-        <path d="M423 249c0 52 54 52 54 0" fill="none" stroke="#9e6125" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="547" cy="307" r="24" fill="#ed5741"/><path d="M546 287q0-24 23-19-4 17-23 19" fill="#409452"/>
-      </g>
-      <g class="place s1">
-        <ellipse cx="443" cy="320" rx="101" ry="15" fill="#dea85b"/><ellipse cx="443" cy="315" rx="101" ry="13" fill="#fff"/>
-        <path d="M497 231c68-22 64 58-2 54" fill="none" stroke="#fff" stroke-width="18"/>
-        <path d="M370 225h142q-2 90-71 90t-71-90" fill="url(#glass)"/>
-        <ellipse cx="441" cy="224" rx="71" ry="22" fill="white"/><ellipse cx="441" cy="225" rx="63" ry="17" fill="#a86535"/>
-        <path d="M441 234q-48-18-20-20 12 0 20 7 11-9 24-5 17 6-24 18" fill="#ffe5bc"/>
-        <g fill="none" stroke="#b17b42" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M425 194c12-12-10-17 1-28m26 25c15-12-8-16 3-27"/></g>
-        <g transform="translate(492 294) rotate(-8)">
-          <path d="M0 37Q8-13 56 1q43 11 43 48L66 33l-43-2Z" fill="#d88226"/><path d="M14 24Q35-29 85 17L72 37Q53 28 31 37Z" fill="#ffbd50"/>
-          <path d="M31 3l8 29M66 2l-6 28" stroke="#d98222" stroke-width="5"/>
+        <g class="place s1">
+          <ellipse cx="443" cy="320" rx="101" ry="15" fill="#dea85b"/><ellipse cx="443" cy="315" rx="101" ry="13" fill="#fff"/>
+          <path d="M497 231c68-22 64 58-2 54" fill="none" stroke="#fff" stroke-width="18"/>
+          <path d="M370 225h142q-2 90-71 90t-71-90" fill="url(#glass)"/>
+          <ellipse cx="441" cy="224" rx="71" ry="22" fill="white"/><ellipse cx="441" cy="225" rx="63" ry="17" fill="#a86535"/>
+          <path d="M441 234q-48-18-20-20 12 0 20 7 11-9 24-5 17 6-24 18" fill="#ffe5bc"/>
+          <g fill="none" stroke="#b17b42" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M425 194c12-12-10-17 1-28m26 25c15-12-8-16 3-27"/></g>
+          <g transform="translate(492 294) rotate(-8)">
+            <path d="M0 37Q8-13 56 1q43 11 43 48L66 33l-43-2Z" fill="#d88226"/><path d="M14 24Q35-29 85 17L72 37Q53 28 31 37Z" fill="#ffbd50"/>
+            <path d="M31 3l8 29M66 2l-6 28" stroke="#d98222" stroke-width="5"/>
+          </g>
         </g>
-      </g>
-      <g class="place s2">
-        <g fill="#c67b3a"><circle cx="415" cy="190" r="23"/><circle cx="505" cy="190" r="23"/><ellipse cx="460" cy="281" rx="58" ry="50"/><ellipse cx="404" cy="304" rx="26" ry="28"/><ellipse cx="516" cy="304" rx="26" ry="28"/></g>
-        <circle cx="415" cy="190" r="14" fill="#ffd7a1"/><circle cx="505" cy="190" r="14" fill="#ffd7a1"/>
-        <ellipse cx="460" cy="219" rx="58" ry="51" fill="#e69f52"/>
-        <ellipse cx="460" cy="234" rx="28" ry="22" fill="#ffdaab"/>
-        <circle cx="438" cy="212" r="5"/><circle cx="482" cy="212" r="5"/>
-        <ellipse cx="460" cy="227" rx="9" ry="6"/><path d="M450 237q10 10 20 0" stroke="#462f25" stroke-width="3" fill="none"/>
-        <path d="M432 257l29 12 28-12v32l-28-13-29 13Z" fill="#be2432"/>
-        {["A","B"].map((l,i)=><g transform={`translate(${522+i*28} ${289-i*37}) rotate(${i?12:-5})`}><rect width="45" height="45" rx="7" fill={i?"#008e89":"#ef634d"}/><text x="22" y="33" fill="white" font-size="30" text-anchor="middle" font-weight="800">{l}</text></g>)}
-      </g>
-      <g transform="translate(323 333) rotate(-7 71 82)">
-        <rect x="1" y="9" width="150" height="163" rx="25" fill="#0b182c"/><rect width="150" height="163" rx="25" fill="url(#pos)"/>
-        <rect x="12" y="14" width="126" height="64" rx="11" fill="#e8fafa"/>
-        <g class="ready"><path d="M60 26q23 20 0 40m11-44q30 24 0 48m-22-38q15 14 0 28m33-38q33 24 0 48" stroke="#246b74" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-        <g class="paid"><path d="M62 36l9 9 18-21" fill="none" stroke="#047849" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><text x="75" y="68" font-size="18" font-weight="800" text-anchor="middle" fill="#076c52">{en?"Paid":"Оплачено"}</text></g>
-        {Array.from({length:12},(_,i)=><rect x={14+i%4*32} y={90+Math.floor(i/4)*21} width="25" height="14" rx="5" fill={i%4===3?["#ff7b76","#ffd55f","#33dfa0"][Math.floor(i/4)]:"#889ab2"}/>)}
-      </g>
-      <g class="tap">
-        <path d="M649 361q-27-17-48-48c-15-17-41-20-79-11l-25 16 24 76q33 18 76 25l49 33Z" fill="url(#skin)"/>
-        <g transform="rotate(-13 475 324)">
-          <rect x="381" y="278" width="196" height="123" rx="15" fill="#102442" opacity=".18"/>
-          {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><path d={marks[i]} transform="translate(418 359) scale(1.4)" fill={s.ink}/><path d="M461 368h22m9 0h22" stroke={s.ink} opacity=".82" stroke-width="5" stroke-linecap="round"/></g>)}
-          <path d="M458 272q-4 68 119 83v-44q-75-3-69-39" fill="#fff" opacity=".14"/>
-          <rect x="398" y="300" width="34" height="26" rx="6" fill="#ffe395"/><path d="M398 309h34m-34 9h34m-23-18v26m12-26v26" stroke="#b48141" fill="none"/>
-          <path d="M534 298q9 8 0 16m6-21q13 13 0 26m7-31q19 18 0 36" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="place s2">
+          <g fill="#c67b3a"><circle cx="415" cy="190" r="23"/><circle cx="505" cy="190" r="23"/><ellipse cx="460" cy="281" rx="58" ry="50"/><ellipse cx="404" cy="304" rx="26" ry="28"/><ellipse cx="516" cy="304" rx="26" ry="28"/></g>
+          <circle cx="415" cy="190" r="14" fill="#ffd7a1"/><circle cx="505" cy="190" r="14" fill="#ffd7a1"/>
+          <ellipse cx="460" cy="219" rx="58" ry="51" fill="#e69f52"/>
+          <ellipse cx="460" cy="234" rx="28" ry="22" fill="#ffdaab"/>
+          <circle cx="438" cy="212" r="5"/><circle cx="482" cy="212" r="5"/>
+          <ellipse cx="460" cy="227" rx="9" ry="6"/><path d="M450 237q10 10 20 0" stroke="#462f25" stroke-width="3" fill="none"/>
+          <path d="M432 257l29 12 28-12v32l-28-13-29 13Z" fill="#be2432"/>
+          {["A","B"].map((l,i)=><g transform={`translate(${522+i*28} ${289-i*37}) rotate(${i?12:-5})`}><rect width="45" height="45" rx="7" fill={i?"#008e89":"#ef634d"}/><text x="22" y="33" fill="white" font-size="30" text-anchor="middle" font-weight="800">{l}</text></g>)}
         </g>
-        <path d="M648 413q-31 6-55-26l-44-35c-23-17-6-44 17-31l47 27 38 3Z" fill="url(#skin)"/>
-        <rect x="550" y="322" width="24" height="17" rx="8" transform="rotate(32 550 322)" fill="#ffe2c6"/>
+        <g transform="translate(323 333) rotate(-7 71 82)">
+          <rect x="1" y="9" width="150" height="163" rx="25" fill="#0b182c"/><rect width="150" height="163" rx="25" fill="url(#pos)"/>
+          <rect x="12" y="14" width="126" height="64" rx="11" fill="#e8fafa"/>
+          <g class="ready">
+            <path d="M66 23q8 6 0 12m6-15q11 9 0 18m6-21q15 12 0 24" stroke="#246b74" stroke-width="3" fill="none" stroke-linecap="round"/>
+            {scenes.map((s,i)=><text class={'place s'+i} x="75" y="67" font-weight="800" font-size="26" text-anchor="middle">{rub(s.price)}</text>)}
+          </g>
+          <g class="paid"><path d="M62 36l9 9 18-21" fill="none" stroke="#047849" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><text x="75" y="68" font-size="18" font-weight="800" text-anchor="middle" fill="#076c52">{en?"Paid":"Оплачено"}</text></g>
+          {Array.from({length:12},(_,i)=><rect x={14+i%4*32} y={90+Math.floor(i/4)*21} width="25" height="14" rx="5" fill={i%4===3?["#ff7b76","#ffd55f","#33dfa0"][Math.floor(i/4)]:"#889ab2"}/>)}
+        </g>
+        <g class="tap">
+          <path d="M649 361q-27-17-48-48c-15-17-41-20-79-11l-25 16 24 76q33 18 76 25l49 33Z" fill="url(#skin)"/>
+          <g transform="rotate(-13 475 324)">
+            <rect x="381" y="278" width="196" height="123" rx="15" fill="#102442" opacity=".18"/>
+            {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><path d={marks[i]} transform="translate(418 359) scale(1.4)" fill={s.ink}/><path d="M461 368h22m9 0h22" stroke={s.ink} opacity=".82" stroke-width="5" stroke-linecap="round"/></g>)}
+            <path d="M458 272q-4 68 119 83v-44q-75-3-69-39" fill="#fff" opacity=".14"/>
+            <rect x="398" y="300" width="34" height="26" rx="6" fill="#ffe395"/><path d="M398 309h34m-34 9h34m-23-18v26m12-26v26" stroke="#b48141" fill="none"/>
+            <path d="M534 298q9 8 0 16m6-21q13 13 0 26m7-31q19 18 0 36" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M648 413q-31 6-55-26l-44-35c-23-17-6-44 17-31l47 27 38 3Z" fill="url(#skin)"/>
+          <rect x="550" y="322" width="24" height="17" rx="8" transform="rotate(32 550 322)" fill="#ffe2c6"/>
+        </g>
+        <path class="flash" d="M325 330l-18-11m30-3-9-23m31 15 3-16" stroke="#04776f" stroke-linecap="round" stroke-width="6" fill="none"/>
       </g>
-      <path class="flash" d="M325 330l-18-11m30-3-9-23m31 15 3-16" stroke="#04776f" stroke-linecap="round" stroke-width="6" fill="none"/>
+      <g class="receipt">
+        <rect x="322" y="170" width="296" height="297" rx="14" fill="#0c253e" opacity=".12"/>
+        <path d={'M320 180q0-15 15-15h266q15 0 15 15v287' + 'l-9.25-8-9.25 8'.repeat(16) + 'Z'} fill="#fff"/>
+        {scenes.map((s,i)=><g class={'place s'+i} font-size="25" font-weight="650">
+          <text x="337" y="207">{en?'Paid':'Оплачено'}</text>
+          <text x="599" y="207" text-anchor="end">{rub(s.price)}</text>
+          <path d="M337 227H599M337 326H599" stroke="#becdd3" stroke-width="2" stroke-dasharray="7 6"/>
+          <text x="337" y="266">{en?'Cashback':'Кэшбэк'} {s.rate}%</text>
+          <text x="599" y="266" text-anchor="end" font-weight="800">{rub(s.reward)}</text>
+          <g fill="#526379" font-weight="500">
+            <text x="337" y="305">{en?'At':'При'} {baseRate}%</text>
+            <text x="599" y="305" text-anchor="end">{rub(s.base)}</text>
+          </g>
+          <rect x="336" y="343" width="264" height="96" rx="18" fill={s.wall}/>
+          <g text-anchor="middle">
+            <text x="468" y="374" font-size="23">{en?'Extra cashback':'Ваша выгода'}</text>
+            <text x="468" y="422" font-size="48" font-weight="850" letter-spacing="-1">+{rub(s.gain)}</text>
+          </g>
+        </g>)}
+      </g>
     </g>
     <rect x="19" y="20" width="286" height="525" rx="49" fill="#17494c" opacity=".1"/>
     <rect x="10" y="6" width="286" height="526" rx="48" fill="#142641"/>
@@ -105,10 +140,10 @@ const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-
     <rect x="105" y="503" width="96" height="5" rx="3"/>
   </svg>
   <div class="controls" role="group" aria-label={en?"Checkout examples":"Примеры покупок"}>
-    {scenes.map((s,i)=><button type="button" data-choice={i} aria-pressed={i===0?'true':'false'} aria-label={s.title+' · '+s.card+' · '+s.rate+'%'}>{s.label}</button>)}
+    {scenes.map((s,i)=><button type="button" data-choice={i} aria-pressed={i===0?'true':'false'} aria-label={s.summary}>{s.label}</button>)}
     <button class="toggle" type="button" data-toggle aria-label={en?"Pause":"Пауза"}><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8Z"/></svg></button>
   </div>
-  <figcaption>{en?"Check the category in Cashkhak, then tap your bank card.":"Найдите категорию в Кэшхаке и приложите карту к терминалу."}</figcaption>
+  <figcaption>{en?"Estimated cashback compared with an example rate of 1%. Bank terms apply.":"Сравниваем с условной ставкой 1%. Точный кэшбэк зависит от условий банка."}</figcaption>
 </figure>
 <style>
 .demo { margin:0 auto; width:100%; max-width:620px; text-align:center; }
@@ -124,6 +159,10 @@ const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-
 [data-step="2"] .tap {transform:translate(35px,-18px) rotate(5deg)}
 [data-step="3"] .tap {transform:translate(-29px,4px) rotate(1deg); transition-duration:.4s}
 [data-step="4"] .ready {opacity:0}
+.checkout {transition:opacity .25s}
+[data-step="5"] .checkout {opacity:0}
+.receipt {opacity:0; transform:translateY(60px);transition:opacity .18s, transform .2s}
+[data-step="5"] .receipt {opacity:1; transform:translateY(0);transition:opacity .3s, transform .45s cubic-bezier(.22,.75,.22,1)}
 .controls {display:inline-flex;align-items:center;gap:3px;margin:12px auto 0;padding:4px;border:1px solid #d5e6e1;background:white;border-radius:32px}
 button {border:0; border-radius:24px;min-height:44px;background:transparent;font:inherit;color:#324858;font-size:clamp(12px,1.3vw,15px);padding:0 clamp(7px,1vw,15px);font-weight:650;cursor:pointer}
 button:hover {background:#e2f5ef}
@@ -141,7 +180,7 @@ for(const demo of document.querySelectorAll<HTMLElement>('[data-demo]')){
   const toggle = demo.querySelector<HTMLButtonElement>('[data-toggle]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.documentElement.lang === 'en';
-  const durations = [680,1500,1030,900,1650];
+  const durations = [600,1350,970,840,1150,4000];
   let scene = 0, step = 1, elapsed = 0, previous = 0, timer = 0;
   let paused = reduced.matches, visible = false;
   function paint() {
@@ -168,13 +207,13 @@ for(const demo of document.querySelectorAll<HTMLElement>('[data-demo]')){
     paint();
   }
   choices.forEach((button,i)=>button.addEventListener('click',()=>{
-    scene=i;step=paused?3:1;elapsed=0;sync();
+    scene=i;step=paused?5:1;elapsed=0;sync();
   }));
   toggle.addEventListener('click',()=>{paused=!paused;sync()});
-  reduced.addEventListener('change',()=>{paused=reduced.matches;step=paused?3:1;elapsed=0;sync()});
+  reduced.addEventListener('change',()=>{paused=reduced.matches;step=paused?5:1;elapsed=0;sync()});
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(demo);
-  if(paused) step=3;
+  if(paused) step=5;
   sync();
 }
 </script>
