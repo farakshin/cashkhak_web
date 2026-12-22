@@ -31,13 +31,13 @@ npm run preview
 BASE_PATH=/cashkhak_web npm run build
 ```
 
-Адрес сайта задаётся через `SITE_URL`. Адрес поддержки: `farakshin@gmail.com`.
+Адрес сайта задаётся через `SITE_URL`. Адрес поддержки: `support@cashhack.ru`.
 
 ## GitHub Pages
 
 После push в `main` workflow `.github/workflows/deploy.yml` собирает сайт и публикует результат в ветку `gh-pages`.
 В настройках репозитория откройте **Settings → Pages** и выберите источник **Deploy from a branch**, ветку `gh-pages` и папку `/(root)`.
-После первой публикации сайт будет доступен по адресу `https://farakshin.github.io/cashkhak_web/`.
+Основной сайт работает на https://cashhack.ru/. Для прежних ссылок сохраняется копия по адресу `https://farakshin.github.io/cashkhak_web/`.
 
 ## cashhack.ru
 

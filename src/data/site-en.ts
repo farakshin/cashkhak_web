@@ -69,7 +69,7 @@ export const privacySectionsEn = [
     "paragraphs": [
       "The system picker shares the selected image with the app. Recognition runs on device without uploading the image or requesting access to the full photo library.",
       "If you send an email, the recipient sees your sender address, comment, app and iOS versions in the draft and any rating you included. In 1.1.0, a recognition report includes the screenshot and the original recognition result in JSON. Hide balances, names and card details before selecting an image. Review all attachments before sending. If you use Share, your chosen service receives the files.",
-      "Support uses messages to respond and investigate issues. To request deletion of an email and attachments, write to farakshin@gmail.com from the sending address. Removing local entries does not recall messages."
+      "Support uses messages to respond and investigate issues. To request deletion of an email and attachments, write to support@cashhack.ru from the sending address. Removing local entries does not recall messages."
     ]
   },
   {
@@ -95,7 +95,7 @@ export const privacySectionsEn = [
   },
   {
     title: "Contact",
-    paragraphs: ["For privacy questions, email farakshin@gmail.com."]
+    paragraphs: ["For privacy questions, email support@cashhack.ru."]
   }
 ];
 
@@ -135,6 +135,6 @@ export const termsSectionsEn = [
   },
   {
     title: "Contact",
-    paragraphs: ["For questions about these terms, email farakshin@gmail.com."]
+    paragraphs: ["For questions about these terms, email support@cashhack.ru."]
   }
 ];
