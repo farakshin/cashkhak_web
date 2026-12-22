@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Publish static sites
 
 on:
   push:
@@ -14,32 +14,48 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://farakshin.github.io
-      BASE_PATH: /cashkhak_web
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
           cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
-      - name: Deploy to gh-pages branch
+      - run: npm ci
+      - name: Build cashhack.ru and the original GitHub Pages site
         run: |
-          cd dist
-          git init
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b gh-pages
-          git add .
-          git commit -m "Deploy site"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin gh-pages
+          SITE_URL=https://cashhack.ru BASE_PATH='' npm run build
+          mv dist cashhack-dist
+          SITE_URL=https://farakshin.github.io BASE_PATH=/cashkhak_web npm run build
+          for dir in cashhack-dist dist; do
+            for lang in "" en/; do
+              for page in index privacy terms support faq; do
+                test -s "$dir/$lang$page.html"
+              done
+            done
+          done
+          grep -q 'https://cashhack.ru/privacy"' cashhack-dist/privacy.html
+          grep -q '/cashkhak_web/privacy.html' dist/index.html
+      - name: Publish both outputs together
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish_tree() {
+            local dir="$1" branch="$2" tree commit
+            export GIT_INDEX_FILE="$RUNNER_TEMP/$branch.index"
+            git read-tree --empty
+            git --work-tree="$PWD/$dir" add -f -A -- .
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -m "Publish $branch from $GITHUB_SHA")
+            git update-ref "refs/heads/$branch" "$commit"
+          }
+          publish_tree cashhack-dist cashhack-dist
+          publish_tree dist gh-pages
+          git push --atomic "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            +refs/heads/gh-pages:refs/heads/gh-pages \
+            +refs/heads/cashhack-dist:refs/heads/cashhack-dist

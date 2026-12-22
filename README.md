@@ -38,3 +38,9 @@ BASE_PATH=/cashkhak_web npm run build
 После push в `main` workflow `.github/workflows/deploy.yml` собирает сайт и публикует результат в ветку `gh-pages`.
 В настройках репозитория откройте **Settings → Pages** и выберите источник **Deploy from a branch**, ветку `gh-pages` и папку `/(root)`.
 После первой публикации сайт будет доступен по адресу `https://farakshin.github.io/cashkhak_web/`.
+
+## cashhack.ru
+
+Один push в main собирает сайт дважды. Для cashhack.ru используется SITE_URL=https://cashhack.ru и пустой BASE_PATH. Ветка cashhack-dist содержит только готовую статику. Сервер самостоятельно получает обновления через HTTPS. Для GitHub Pages сохранены префикс /cashkhak_web и ссылки .html. Обе ветки публикации генерируются автоматически, изменения вносят в main.
+
+На основном сайте Nginx сопоставляет /support, /faq, /privacy, /terms и их английские варианты с соответствующими файлами .html. Ссылки с .html также поддерживаются.
