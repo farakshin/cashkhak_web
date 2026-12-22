@@ -2,10 +2,11 @@
 import { withBase } from "../lib/paths";
 const en = Astro.props.lang === "en";
 const scenes = [
-  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", bank:en?"Orange Bank":"Оранжевый банк", category:en?"Groceries":"Супермаркеты", rate:5, color:"#bd480c", light:"#ff9953", wall:"#ffebcd", extra:en?"Books 4%":"Книги 4%" },
-  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", bank:en?"Blue Bank":"Синий банк", category:en?"Cafés":"Кафе", rate:7, color:"#1556bc", light:"#74adff", wall:"#e0efff", extra:en?"Taxi 5%":"Такси 5%" },
-  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", bank:en?"Purple Bank":"Фиолетовый банк", category:en?"Toys":"Игрушки", rate:8, color:"#6841b8", light:"#bb92ff", wall:"#ede3ff", extra:en?"Travel 7%":"Поездки 7%" }
+  { title: en?"Supermarket":"Супермаркет", label:en?"Store":"Магазин", card:en?"Green card, diamond":"Зелёная карта с ромбом", category:en?"Groceries":"Супермаркеты", rate:5, color:"#0e994e", light:"#5fe38a", ink:"#ffffff", highlight:"#087843", wall:"#d9f6e5", extra:en?"Books 4%":"Книги 4%" },
+  { title: en?"Coffee shop":"Кофейня", label:en?"Café":"Кафе", card:en?"Yellow card, star":"Жёлтая карта со звездой", category:en?"Cafés":"Кафе", rate:7, color:"#f2bb09", light:"#ffe368", ink:"#172841", highlight:"#ffda38", wall:"#fff2c9", extra:en?"Taxi 5%":"Такси 5%" },
+  { title: en?"Toy shop":"Магазин игрушек", label:en?"Toys":"Игрушки", card:en?"Red card, circle":"Красная карта с кругом", category:en?"Toys":"Игрушки", rate:8, color:"#e03237", light:"#ff8276", ink:"#ffffff", highlight:"#c62a32", wall:"#ffe1db", extra:en?"Travel 7%":"Поездки 7%" }
 ];
+const marks = ["M0-15 15 0 0 15-15 0Z", "M0-16 4-5 16-5 6 3 10 15 0 8-10 15-6 3-16-5-4-5Z","M-13 0a13 13 0 1 0 26 0 13 13 0 1 0-26 0"];
 ---
 <figure class="demo" data-demo data-scene="0" data-step="1" aria-label={en?"How to choose a card at checkout":"Как выбрать карту у кассы"}>
   <svg class="stage" viewBox="0 0 640 554" aria-hidden="true" fill="#112443" xmlns="http://www.w3.org/2000/svg">
@@ -40,12 +41,12 @@ const scenes = [
         <circle cx="547" cy="307" r="24" fill="#ed5741"/><path d="M546 287q0-24 23-19-4 17-23 19" fill="#409452"/>
       </g>
       <g class="place s1">
-        <ellipse cx="443" cy="320" rx="101" ry="15" fill="#9bbbe1"/><ellipse cx="443" cy="315" rx="101" ry="13" fill="#fff"/>
+        <ellipse cx="443" cy="320" rx="101" ry="15" fill="#dea85b"/><ellipse cx="443" cy="315" rx="101" ry="13" fill="#fff"/>
         <path d="M497 231c68-22 64 58-2 54" fill="none" stroke="#fff" stroke-width="18"/>
         <path d="M370 225h142q-2 90-71 90t-71-90" fill="url(#glass)"/>
         <ellipse cx="441" cy="224" rx="71" ry="22" fill="white"/><ellipse cx="441" cy="225" rx="63" ry="17" fill="#a86535"/>
         <path d="M441 234q-48-18-20-20 12 0 20 7 11-9 24-5 17 6-24 18" fill="#ffe5bc"/>
-        <g fill="none" stroke="#8dadce" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M425 194c12-12-10-17 1-28m26 25c15-12-8-16 3-27"/></g>
+        <g fill="none" stroke="#b17b42" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M425 194c12-12-10-17 1-28m26 25c15-12-8-16 3-27"/></g>
         <g transform="translate(492 294) rotate(-8)">
           <path d="M0 37Q8-13 56 1q43 11 43 48L66 33l-43-2Z" fill="#d88226"/><path d="M14 24Q35-29 85 17L72 37Q53 28 31 37Z" fill="#ffbd50"/>
           <path d="M31 3l8 29M66 2l-6 28" stroke="#d98222" stroke-width="5"/>
@@ -58,7 +59,7 @@ const scenes = [
         <ellipse cx="460" cy="234" rx="28" ry="22" fill="#ffdaab"/>
         <circle cx="438" cy="212" r="5"/><circle cx="482" cy="212" r="5"/>
         <ellipse cx="460" cy="227" rx="9" ry="6"/><path d="M450 237q10 10 20 0" stroke="#462f25" stroke-width="3" fill="none"/>
-        <path d="M432 257l29 12 28-12v32l-28-13-29 13Z" fill="#6b37b7"/>
+        <path d="M432 257l29 12 28-12v32l-28-13-29 13Z" fill="#be2432"/>
         {["A","B"].map((l,i)=><g transform={`translate(${522+i*28} ${289-i*37}) rotate(${i?12:-5})`}><rect width="45" height="45" rx="7" fill={i?"#008e89":"#ef634d"}/><text x="22" y="33" fill="white" font-size="30" text-anchor="middle" font-weight="800">{l}</text></g>)}
       </g>
       <g transform="translate(323 333) rotate(-7 71 82)">
@@ -72,7 +73,7 @@ const scenes = [
         <path d="M649 361q-27-17-48-48c-15-17-41-20-79-11l-25 16 24 76q33 18 76 25l49 33Z" fill="url(#skin)"/>
         <g transform="rotate(-13 475 324)">
           <rect x="381" y="278" width="196" height="123" rx="15" fill="#102442" opacity=".18"/>
-          {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><text x="396" y="375" fill="white" font-size="16" font-weight="750">{s.bank}</text></g>)}
+          {scenes.map((s,i)=><g class={'place s'+i}><rect x="381" y="272" width="196" height="123" rx="15" fill={`url(#paint${i})`}/><path d={marks[i]} transform="translate(418 359) scale(1.4)" fill={s.ink}/><path d="M461 368h22m9 0h22" stroke={s.ink} opacity=".82" stroke-width="5" stroke-linecap="round"/></g>)}
           <path d="M458 272q-4 68 119 83v-44q-75-3-69-39" fill="#fff" opacity=".14"/>
           <rect x="398" y="300" width="34" height="26" rx="6" fill="#ffe395"/><path d="M398 309h34m-34 9h34m-23-18v26m12-26v26" stroke="#b48141" fill="none"/>
           <path d="M534 298q9 8 0 16m6-21q13 13 0 26m7-31q19 18 0 36" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -92,18 +93,19 @@ const scenes = [
     <text x="77" y="89" font-size="26" font-weight="800" letter-spacing="-.8">{en?"Cashkhak":"Кэшхак"}</text>
     {scenes.map((s,i)=><g class={'entry s'+i} transform={`translate(30 ${112+i*125})`}>
       <rect width="246" height="116" rx="20" fill="#fff" stroke="#dce8ed" stroke-width="2"/>
-      <rect x="14" y="12" width="31" height="25" rx="6" fill={`url(#paint${i})`}/>
-      <path d="M19 29h10" stroke="white" stroke-width="3" stroke-linecap="round"/>
-      <text x="54" y="32" font-weight="750" font-size="20" letter-spacing="-.7">{s.bank}</text>
-      <rect x="9" y="46" width="228" height="38" rx="11" fill="#edf2f6"/>
-      <rect class="mark" x="9" y="46" width="228" height="38" rx="11" fill={s.color}/>
-      <g class="rate" font-weight="700" font-size="21" letter-spacing="-.55"><text x="19" y="72">{s.category}</text><text x="226" y="72" text-anchor="end">{s.rate}%</text></g>
-      <text x="19" y="105" font-size="17" fill="#536579">{s.extra}</text>
+      <rect x="10" y="9" width="56" height="34" rx="7" fill={`url(#paint${i})`}/>
+      <path d={marks[i]} transform="translate(28 26) scale(.72)" fill={s.ink}/>
+      <path d="M45 32h12" stroke={s.ink} stroke-width="3" stroke-linecap="round"/>
+      <text x="226" y="33" font-size="18" font-weight="600" text-anchor="end" fill="#536579">{s.extra}</text>
+      <rect x="9" y="53" width="228" height="52" rx="11" fill="#edf2f6"/>
+      <rect class="mark" x="9" y="53" width="228" height="52" rx="11" fill={s.highlight}/>
+      <g class="rate" font-weight="700" font-size="21" letter-spacing="-.55"><text x="19" y="86">{s.category}</text><text x="226" y="86" text-anchor="end">{s.rate}%</text></g>
+
     </g>)}
     <rect x="105" y="503" width="96" height="5" rx="3"/>
   </svg>
   <div class="controls" role="group" aria-label={en?"Checkout examples":"Примеры покупок"}>
-    {scenes.map((s,i)=><button type="button" data-choice={i} aria-pressed={i===0?'true':'false'} aria-label={s.title+' · '+s.bank+' · '+s.rate+'%'}>{s.label}</button>)}
+    {scenes.map((s,i)=><button type="button" data-choice={i} aria-pressed={i===0?'true':'false'} aria-label={s.title+' · '+s.card+' · '+s.rate+'%'}>{s.label}</button>)}
     <button class="toggle" type="button" data-toggle aria-label={en?"Pause":"Пауза"}><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8Z"/></svg></button>
   </div>
   <figcaption>{en?"Check the category in Cashkhak, then tap your bank card.":"Найдите категорию в Кэшхаке и приложите карту к терминалу."}</figcaption>
@@ -117,6 +119,7 @@ const scenes = [
 [data-scene="0"]:not([data-step="0"]) .s0 .mark,[data-scene="1"]:not([data-step="0"]) .s1 .mark,[data-scene="2"]:not([data-step="0"]) .s2 .mark,
 [data-step="3"] .flash,[data-step="4"] .paid {opacity:1}
 [data-scene="0"]:not([data-step="0"]) .s0 .rate,[data-scene="1"]:not([data-step="0"]) .s1 .rate,[data-scene="2"]:not([data-step="0"]) .s2 .rate {fill:white}
+[data-scene="1"]:not([data-step="0"]) .s1 .rate {fill:#172841}
 .tap { transform:translate(300px,85px) rotate(9deg);transform-origin:580px 340px; transition:transform .73s cubic-bezier(.33,0,.2,1) }
 [data-step="2"] .tap {transform:translate(35px,-18px) rotate(5deg)}
 [data-step="3"] .tap {transform:translate(-29px,4px) rotate(1deg); transition-duration:.4s}
