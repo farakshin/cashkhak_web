@@ -118,3 +118,9 @@ em { color: var(--accent); font-family: inherit; font-style: normal; font-weight
   .hero-visual { min-height: 550px; }
   .section-shell h2 { font-size: clamp(32px, 10.5vw, 50px); }
 }
+
+.hero-grid { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap:28px; min-height:0; }
+.hero {padding-block:52px 64px}
+.hero h1 {font-size:clamp(40px,5.25vw,70px)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:24px}.hero{padding-block:34px 46px}.hero-copy{margin-inline:auto}.hero h1{font-size:clamp(33px,11vw,62px)}.hero-actions{flex-direction:row;align-items:center;gap:16px;margin-bottom:16px}.hero-lede{margin-bottom:20px}.hero h1{margin-bottom:18px}}
+@media(max-width:450px){.hero-actions .text-link{font-size:12px;gap:4px}.hero .eyebrow{margin-bottom:15px}.hero-actions{margin-bottom:10px}}

@@ -1,6 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
-import PhonePreview from "../components/PhonePreview.astro";
+import CheckoutDemo from "../components/CheckoutDemo.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import FaqList from "../components/FaqList.astro";
 import { features, faq, site } from "../data/site";
@@ -12,20 +12,14 @@ import { withBase } from "../lib/paths";
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> Справочник кэшбэка для iPhone</p>
         <h1>Какой картой<br /><em>платить?</em></h1>
-        <p class="hero-lede">В аптеке выгоднее одна карта, в кафе — другая. Добавьте категории и проценты из приложений банков и сверяйтесь с виджетом перед оплатой.</p>
+        <p class="hero-lede">В одном банке вы выбрали кэшбэк на продукты, в другом — на кафе, в третьем — на игрушки. Сохраните категории на месяц, чтобы у кассы сразу найти нужную карту.</p>
         <div class="hero-actions">
           <a class="button button-dark" href={site.appStoreUrl("ru")}>Скачать в App Store <span>↗</span></a>
           <a class="text-link" href="#how-it-works">Как это работает <span>↓</span></a>
         </div>
         <div class="hero-footnote"><span class="tiny-lock">⌁</span> Без регистрации · карты хранятся на устройстве</div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="floating-note floating-note-top"><strong>Пример поиска</strong></div>
-        <PhonePreview />
-        <div class="floating-note floating-note-bottom"><span class="note-check">✓</span><span>Карта выбрана</span></div>
-      </div>
+      <CheckoutDemo />
     </div>
   </section>
 
@@ -37,8 +31,8 @@ import { withBase } from "../lib/paths";
     <div class="shell intro-grid">
       <p class="section-kicker">Что появится в версии 1.1.0</p>
       <div>
-        <h2>Один поиск<br />по всем картам</h2>
-        <p class="section-lede">Введите «аптека» в «Моих картах». Первыми появятся карты с самым высоким процентом среди сохранённых категорий. Поиск учитывает сроки действия. В новом месяце откройте «Обновить категории», чтобы увидеть, какие карты осталось проверить.</p>
+        <h2>Найдите банк<br />по категории</h2>
+        <p class="section-lede">В каком банке вы выбрали кэшбэк на аптеки? Введите «аптеки» в поиске на экране «Мои карты». Вы увидите банк, процент и условия, которые сохранили на этот месяц.</p>
         <div class="intro-links"><a class="text-link preview-link" href={withBase("/preview-110-ru.mp4")}><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 6l6 4-6 4z"/></svg>Смотреть видео · 24 с</a><a class="text-link text-link-dark" href={withBase("/faq.html")}>Узнать больше <span>↗</span></a></div>
       </div>
     </div>
@@ -56,7 +50,7 @@ import { withBase } from "../lib/paths";
   <section class="section-shell showcase-section">
     <div class="shell showcase-grid">
       <div class="showcase-copy"><p class="section-kicker">Меньше ручной работы</p><h2>Категории<br /><em>со снимка</em></h2><p class="section-lede">Выберите экран с условиями кэшбэка в банковском приложении. Кэшхак найдёт категории и проценты, а вы проверите результат одним взглядом.</p><div class="recognition-list"><span><b>01</b> Выберите снимок</span><span><b>02</b> Проверьте категории</span><span><b>03</b> Сохраните на месяц</span></div></div>
-      <div class="scan-art" aria-hidden="true"><div class="scan-card"><div class="scan-top"><span>Кэшбэк месяца</span><span>•••</span></div><div class="scan-title">Ваши категории</div><div class="scan-row"><span>Рестораны</span><b>5%</b></div><div class="scan-row"><span>Транспорт</span><b>3%</b></div><div class="scan-row"><span>Аптеки</span><b>4%</b></div><div class="scan-line"></div><div class="scan-row faded"><span>Проверьте перед сохранением</span><span>✓</span></div></div><div class="scan-beam"></div><span class="scan-label">распознавание</span></div>
+      <div class="scan-art" aria-hidden="true"><div class="scan-card"><div class="scan-top"><span>Кэшбэк месяца</span><span>•••</span></div><div class="scan-title">Ваши категории</div><div class="scan-row"><span>Рестораны</span><b>5%</b></div><div class="scan-row"><span>Транспорт</span><b>3%</b></div><div class="scan-row"><span>Аптеки</span><b>10%</b></div><div class="scan-line"></div><div class="scan-row faded"><span>Проверьте перед сохранением</span><span>✓</span></div></div><div class="scan-beam"></div><span class="scan-label">распознавание</span></div>
     </div>
   </section>
 

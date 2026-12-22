@@ -3,7 +3,7 @@ export const featuresEn = [
     number: "01",
     icon: "▦",
     title: "All cards at a glance",
-    text: "Add cards from different banks and see which one is best for the purchase in front of you."
+    text: "Save each bank’s categories and find the card to use at checkout."
   },
   {
     number: "02",
