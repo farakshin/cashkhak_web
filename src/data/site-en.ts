@@ -81,15 +81,27 @@ export const privacySectionsEn = [
     ]
   },
   {
+    "title": "App analytics in version 1.1.0",
+    "id": "app-analytics",
+    "paragraphs": [
+      "Version 1.0.0 does not include AppMetrica. In version 1.1.0 analytics is off by default. With your consent, Cashkhak developer Ilshat Farakshin uses AppMetrica, a service provided by Yandex LLC, to evaluate features and identify difficulties during import. All features remain available if you decline.",
+      "The app reports screen views, taps, list mode changes, card and category edits, monthly updates and import steps. Search events only indicate that a search took place and whether it returned results. For the widget, only opening the app from the widget is recorded. Widget installations and impressions are not counted.",
+      "For bank offers, we measure views, taps, opening offer details and passing a link to the system. Events include the placement code and ad creative version. Opening a link does not tell us whether you submitted an application.",
+      "AppMetrica processes device and installation identifiers, technical information about the device, operating system and app, session details and network information. Yandex can estimate your location from your IP address. These details can link actions on the same device. Yandex documentation describes servers in Russia and the European Union.",
+      "Cashkhak excludes your saved cards, category names, rates, search terms, screenshots, recognized text and selected region from AppMetrica. It does not request device coordinates, use the advertising identifier (IDFA) or combine activity with data from other apps for ad targeting.",
+      "To give or withdraw consent, go to My Cards (Мои карты) → menu → Analytics (Аналитика). Your choice is saved on the device. Consent remains in effect until you withdraw it. Withdrawal stops new events from being sent. Turning analytics off or deleting the app does not automatically erase data already sent. To request access, correction or deletion, email support@cashhack.ru. Do not include card details."
+    ]
+  },
+  {
     "title": "Website and App Store links",
     "paragraphs": [
-      "GitHub Pages hosts this site and receives request information including your IP address. App Store links include a shared campaign label for the page language for Apple analytics. The label does not identify a visitor."
+      "The main site is at cashhack.ru. Older links lead to a copy on GitHub Pages. The server you visit receives request information including your IP address. App Store links include a shared campaign label for the page language for Apple analytics. The label does not identify a visitor."
     ]
   },
   {
     title: "Website analytics",
     paragraphs: [
-      "If you allow analytics, this website uses Google Analytics to measure page views and clicks on App Store links. Google receives information about your visit and may use analytics cookies. Card and cashback data from the app is not sent to website analytics.",
+      "Website and app consent are separate. If you allow website analytics, this site uses Google Analytics to measure page views and clicks on App Store links. Google receives information about your visit and may use analytics cookies. Card and cashback data from the app is not sent to website analytics.",
       "You can change your choice under Analytics settings at the bottom of any page."
     ]
   },
