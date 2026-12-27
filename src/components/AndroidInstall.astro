@@ -9,9 +9,6 @@ import { withBase } from "../lib/paths";
 interface Props { lang: "ru" | "en" }
 const { lang } = Astro.props;
 const ru = lang === "ru";
-const group = "https://groups.google.com/g/cashhack-android-test/about";
-const play = "https://play.google.com/store/apps/details?id=ru.cashhack.app";
-const join = "https://play.google.com/apps/testing/ru.cashhack.app";
 const filename = "/downloads/cashhack-" + release.versionName + ".apk";
 const binary = readFileSync("public" + filename);
 if (binary.length !== release.bytes || createHash("sha256").update(binary).digest("hex") !== release.sha256) {
@@ -21,96 +18,162 @@ const apk = withBase(filename);
 const size = (release.bytes / 1e6).toLocaleString(ru ? "ru-RU" : "en-US", { maximumFractionDigits: 1 });
 const title = ru ? "Кэшхак для Android" : "Cashhack for Android";
 const description = ru
-  ? "Как установить Кэшхак на Android и присоединиться к закрытому тестированию в Google Play."
-  : "How to install Cashhack for Android and join the closed test on Google Play.";
+  ? "Скачайте Кэшхак для Android и установите приложение на телефон за три шага."
+  : "Download Cashhack for Android and install the app on your phone in three steps.";
+const steps = ru ? [
+  ["Откройте файл", "Скачайте APK на телефон. Нажмите на уведомление о загрузке или найдите файл в папке «Загрузки»."],
+  ["Разрешите установку", "Если Android попросит разрешение, нажмите «Настройки», разрешите установку из этого источника и вернитесь к файлу."],
+  ["Запустите Кэшхак", "Нажмите «Установить», затем «Открыть». После установки разрешение можно отключить."],
+] : [
+  ["Open the file", "Download the APK to your phone. Tap the download notification or open the file in your Downloads folder."],
+  ["Allow installation", "If prompted, tap Settings, allow installs from this source, then return to the file."],
+  ["Open Cashhack", "Tap Install, then Open. You can turn the permission off again after installation."],
+];
 ---
 <Layout lang={lang} currentPath={ru ? "/android" : "/en/android"} title={title} description={description}>
-  <section class="install">
+  <section class="shell download-hero" aria-labelledby="download-title">
+    <div class="copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>{ru ? "Кэшбэк по всем картам" : "Cashback across all your cards"}</p>
+      <h1 id="download-title">{ru ? "Кэшхак для" : "Cashhack for"}<br /><em>Android</em></h1>
+      <p class="lede">{ru
+        ? "Скачайте приложение прямо на телефон. Аккаунт Google не нужен."
+        : "Download the app directly to your phone. No Google account required. The app is in Russian."}</p>
+      <a class="button button-dark download" download href={apk} aria-describedby="release">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+        {ru ? "Скачать APK" : "Download APK"}
+      </a>
+      <p id="release">{ru ? "Версия" : "Version"} {release.versionName} · {size} {ru ? "МБ" : "MB"} · Android 8.0+</p>
+    </div>
+
+    <figure>
+      <div class="art">
+        <div class="bank-card mint" aria-hidden="true"><span></span></div>
+        <div class="bank-card gold" aria-hidden="true"><span></span></div>
+        <img class="qr" src={withBase(`/badges/qr-android-${lang}.svg`)} width="222" height="222"
+          alt={ru ? "QR-код страницы cashhack.ru/android" : "QR code for cashhack.ru/en/android"} />
+      </div>
+      <figcaption>{ru
+        ? "Отсканируйте QR‑код, чтобы открыть страницу на телефоне."
+        : "Scan the QR code with your phone to open this page."}</figcaption>
+    </figure>
+  </section>
+
+  <section class="instructions" id="install" aria-labelledby="install-title">
     <div class="shell">
-      <div class="intro">
-        <div class="identity">
-          <img src={withBase("/cashkhak-app-icon.png")} width="76" height="76" alt="" />
-          <div>
-            <p class="eyebrow"><span class="eyebrow-dot"></span>Android 8.0+</p>
-            <h1>{ru ? "Кэшхак для" : "Cashhack for"} <em>Android</em></h1>
-          </div>
+      <h2 id="install-title">{ru ? "Как установить" : "How to install"}</h2>
+      <ol role="list">
+        {steps.map(([heading, body], i) => (
+          <li>
+            <span class="number" aria-hidden="true">{i + 1}</span>
+            <div><h3>{heading}</h3><p>{body}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="updates">
+        <h3>{ru ? "Как обновить" : "How to update"}</h3>
+        <div>
+          <p>{ru
+            ? "В разделе «Мои карты» откройте меню и нажмите «Проверить обновления»."
+            : "In «Мои карты», open the menu and tap «Проверить обновления» to check for updates."}</p>
+          <p>{ru
+            ? "Если вышла новая версия, скачайте APK, откройте файл и нажмите «Обновить». Чтобы сохранить карты, не удаляйте приложение."
+            : "If a new version is available, download the APK, open it and tap Update. Keep the existing app installed to preserve your cards."}</p>
         </div>
       </div>
-      <section class="method" id="apk">
-        <div>
-          <p class="section-kicker">{ru ? "Прямая загрузка" : "Direct download"}</p>
-          <h2>{ru ? "С сайта" : "From this site"}</h2>
-          <p>{ru ? "Для установки не нужен аккаунт Google или участие в тесте." : "No Google account or test enrollment required. The app is in Russian."}</p>
-          <a class="button button-dark download" download href={apk}>
-            {ru ? "Скачать APK" : "Download APK"}
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
-            </svg>
-          </a>
-          <p class="meta">{ru ? "Версия" : "Version"} {release.versionName} · {size} {ru ? "МБ" : "MB"}</p>
-          <details>
-            <summary>{ru ? "Контрольная сумма SHA-256" : "SHA-256 checksum"}</summary>
-            <code>{release.sha256}</code>
-          </details>
-        </div>
-        <div>
-          <ol>
-            <li><div>{ru ? "Скачайте APK на телефон и откройте файл из уведомления или папки «Загрузки»." : "Download the APK on your phone. Open it from the notification or your Downloads folder."}</div></li>
-            <li><div>{ru ? "Если Android запросит разрешение, откройте «Настройки», разрешите установку из этого источника и вернитесь к файлу." : "If Android asks for permission, open Settings, allow installs from this source, then return to the file."}</div></li>
-            <li><div>{ru ? "Нажмите «Установить» или «Обновить», затем «Открыть». После установки разрешение можно отключить." : "Tap “Install” or “Update”, then “Open”. You can turn the permission off afterwards."}</div></li>
-          </ol>
-          <p class="note">{ru ? "Чтобы проверить новую версию, откройте «Мои карты» → «Меню» → «Проверить обновления». Устанавливайте обновления поверх приложения. Если удалить Кэшхак, сохранённые карты будут потеряны." : "To check for updates, go to «Мои карты» → «Меню» → «Проверить обновления». Install over the existing app. Uninstalling Cashhack deletes your cards."}</p>
-        </div>
-      </section>
-      <section class="method" id="google-play">
-        <div>
-          <p class="section-kicker">{ru ? "Закрытое тестирование" : "Closed testing"}</p>
-          <h2>Google Play</h2>
-          <p>{ru ? "Уже участвуете в тесте? Обновляйте Кэшхак через Google Play. Для вступления используйте тот же аккаунт, что и в магазине на телефоне." : "Already testing? Keep updating through Google Play. To enroll, use the same Google account as on your phone."}</p>
-        </div>
-        <div>
-          <ol>
-            <li><div><a href={group}>{ru ? "Вступите в группу тестирования" : "Join the testing group"}</a>. {ru ? "Войдите в аккаунт и нажмите «Присоединиться к группе»." : "Sign in and select “Join group”."}</div></li>
-            <li><div><a href={play}>{ru ? "Откройте Кэшхак в Google Play" : "Open Cashhack on Google Play"}</a> {ru ? "и нажмите «Установить»." : "and tap “Install”."}</div></li>
-            <li><div>{ru ? "Если приложение недоступно, " : "If the app is unavailable, "}<a href={join}>{ru ? "подтвердите участие в браузере" : "join the test in your browser"}</a>{ru ? " и вернитесь к шагу 2." : " and repeat step 2."}</div></li>
-          </ol>
-          <p class="note">{ru ? "Оставайтесь в группе и в тесте не менее 14 дней подряд. Попробуйте добавить карту, найти категорию и настроить виджет." : "Stay in the group and the test for at least 14 consecutive days. Try adding a card, finding a category and setting up a widget."}</p>
-        </div>
-      </section>
-      <p class="help">{ru ? "Возникли сложности? Напишите нам на " : "Need help? Email "}<a href={"mailto:" + site.supportEmail}>{site.supportEmail}</a></p>
+      <p class="help">{ru ? "Нужна помощь? " : "Need help? "}<a href={"mailto:" + site.supportEmail}>{site.supportEmail}</a></p>
     </div>
   </section>
 </Layout>
 <style>
-  .install { background: linear-gradient(160deg, #e1f8f2, var(--paper) 48%); padding-block: clamp(32px, 6vw, 78px); }
-  .install .shell { max-width: 1030px; }
-  .intro { padding-bottom: clamp(32px, 5vw, 64px); }
-  .identity { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
-  .identity img { border-radius: 22%; box-shadow: 0 7px 22px #164c4721; }
-  .eyebrow { margin: 0 0 10px 4px; }
-  h1 { font-size: clamp(30px, 6vw, 66px); max-width: none; margin: 0; }
+  .download-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: 4%;
+    align-items: center;
+    padding-block: clamp(48px, 5vw, 78px);
+  }
+  .eyebrow { color: #04776f; font-size: 11px; margin-bottom: 20px; }
+  h1 { font-size: clamp(44px, 5.3vw, 74px); line-height: 1.02; margin-bottom: 22px; }
   em { color: #04776f; }
-  .method { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 7%; border-top: 1px solid #c1ded8; padding-block: clamp(32px, 5vw, 58px); }
-  .method .section-kicker { margin-bottom: 12px; }
-  h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 14px; }
-  .method p:not(.section-kicker), .help { color: var(--muted); margin: 0; }
-  ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
-  li { display: flex; gap: 16px; counter-increment: step; }
-  li + li { margin-top: 22px; }
-  li::before { content: counter(step); flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: #02564e; font-weight: 800; font-size: 13px; }
-  .install a:not(.button) { color: #04665e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .download { margin: 22px 0 10px; min-width: 210px; justify-content: space-between; font-size: 15px; }
-  .download:hover { background: #015955; }
-  .meta, details { font-size: 13px; }
-  details { margin-top: 8px; }
-  summary { cursor: pointer; color: #04665e; font-weight: 600; }
-  code { display: block; margin-top: 8px; overflow-wrap: anywhere; }
-  .install a:not(.button):hover { color: var(--ink); }
-  .method p.note { margin: 24px 0 0 46px; font-size: 14px; }
-  .help { border-top: 1px solid var(--line); padding-top: 26px; }
-  @media(max-width: 740px) {
-    .method { grid-template-columns: 1fr; gap: 24px; }
-    .identity img { width: 58px; height: 58px; }
-    .method p.note { margin-left: 0; }
+  .lede {
+    max-width: 410px; margin-bottom: 28px; color: var(--muted);
+    font-size: clamp(17px, 1.45vw, 19px); line-height: 1.5; letter-spacing: -.015em;
+    text-wrap: pretty;
+  }
+  .download { min-height: 56px; padding-inline: 32px; gap: 12px; font-size: 17px; }
+  .download:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  #release { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  figure { margin: 0; text-align: center; }
+  .art {
+    display: grid; place-items: center; position: relative; isolation: isolate;
+    max-width: 535px; margin: auto; padding-block: 36px;
+  }
+  .qr {
+    display: block; width: clamp(185px, 18vw, 222px); height: auto; border-radius: 22px;
+    box-shadow: 0 16px 36px #0e3c4524, 0 0 0 1px #111e3d0a;
+  }
+  .bank-card {
+    position: absolute; z-index: -1; width: 49%; aspect-ratio: 1.6;
+    border-radius: 8% / 13%; overflow: hidden;
+    box-shadow: 0 12px 24px #111e3d14;
+  }
+  .bank-card::before, .bank-card::after {
+    content: ""; position: absolute; border-radius: 50%; width: 96%; aspect-ratio: 1;
+    border: 20px solid #ffffff24; top: -50%; left: 22%;
+  }
+  .bank-card::after { left: 36%; }
+  .mint { left: 5%; top: 16%; transform: rotate(-17deg); background: linear-gradient(130deg,#20c6b5,#01756e); }
+  .gold { right: 5%; bottom: 17%; transform: rotate(16deg); background: linear-gradient(135deg,#ffe795,#ffbf31); }
+  .mint span {
+    position: absolute; top: 32%; left: 10%; width: 16%; aspect-ratio: 1.28;
+    border-radius: 22%; background: linear-gradient(125deg,#fff1af,#ebbc51);
+  }
+  .gold span, .gold span::after {
+    position: absolute; right: 11%; bottom: 15%; width: 14%; aspect-ratio: 1;
+    background: #fff9; border-radius: 50%;
+  }
+  .gold span::after { content: ""; right: 62%; width: 100%; bottom: 0; }
+  figcaption { max-width: 330px; margin: 4px auto 0; font-size: 15px; color: var(--muted); text-wrap: balance; }
+  .instructions { background: white; border-block: 1px solid var(--line); padding-block: clamp(40px,5vw,72px); }
+  h2 { font-size: clamp(32px,3.8vw,48px); margin: 0 0 36px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4%; }
+  li { display: flex; align-items: flex-start; gap: 14px; }
+  .number {
+    display: grid; place-items: center; flex: none; width: 36px; height: 36px;
+    color: #01655e; font-weight: 750; background: var(--accent-soft); border-radius: 50%;
+  }
+  h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.025em; margin: 5px 0 10px; }
+  .instructions p { color: var(--muted); margin: 0; line-height: 1.55; }
+  .updates {
+    display: grid; grid-template-columns: 1fr 2.13fr; gap: 4%; margin-top: 44px;
+    padding-top: 32px; border-top: 1px solid var(--line);
+  }
+  .updates h3 { font-size: 26px; margin: 0; }
+  .updates p + p { margin-top: 8px; }
+  .instructions .help { margin-top: 32px; font-size: 15px; }
+  .help a { color: #04776f; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 960px) {
+    ol { grid-template-columns: 1fr; gap: 22px; }
+    .instructions .shell { max-width: 650px; }
+    .updates { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; padding-top: 28px; }
+    h2 { margin-bottom: 24px; }
+  }
+  @media (max-width: 800px), (pointer: coarse) and (hover: none) {
+    .download-hero { grid-template-columns: 1fr; text-align: center; padding-block: 36px 40px; }
+    figure { display: none; }
+    .eyebrow { justify-content: center; margin-bottom: 16px; font-size: 10px; }
+    h1 { font-size: clamp(40px, 12vw, 64px); margin-bottom: 18px; }
+    .lede { max-width: 390px; margin: 0 auto 24px; font-size: 16px; text-wrap: balance; }
+    #release { margin-top: 12px; }
+  }
+  @media (max-width: 560px) {
+    .instructions { padding-block: 32px; }
+    .number { width: 32px; height: 32px; }
+    h3 { font-size: 18px; margin: 4px 0 6px; }
+    .instructions p { font-size: 15px; }
+    .download { width: min(100%, 300px); }
+    #release { font-size: 12px; }
   }
 </style>

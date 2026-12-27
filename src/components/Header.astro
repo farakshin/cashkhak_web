@@ -35,7 +35,7 @@ const languageHref = withBase(languagePath);
     <div class="header-actions">
       <a class="language-link" href={languageHref}>{lang === "ru" ? "EN" : "RU"}</a>
       {currentPath.endsWith("/android") ? (
-        <a class="nav-link" href="#google-play">Google Play</a>
+        <a class="button button-dark header-cta" href="#install">{lang === "ru" ? "Установка" : "How to install"}</a>
       ) : (
         <a class="button button-dark header-cta" href={home ? "#download" : homeHref + "#download"}>
           {lang === "ru" ? "Скачать" : "Download"}
