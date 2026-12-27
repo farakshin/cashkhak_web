@@ -1,0 +1,44 @@
+---
+import SiteIcon from "./SiteIcon.astro";
+import CheckoutDemo from "./CheckoutDemo.astro";
+import DownloadButtons from "./DownloadButtons.astro";
+
+interface Props { lang: "ru" | "en" }
+const { lang } = Astro.props;
+const ru = lang === "ru";
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>{ru ? "Кэшбэк по всем картам" : "Cashback across all your cards"}</p>
+      <h1 id="hero-title">{ru ? "Какой картой" : "Which card"}<br /><em>{ru ? "платить?" : "should I use?"}</em></h1>
+      <p class="hero-lede">{ru
+        ? "Сохраните категории кэшбэка на месяц. Перед оплатой найдите нужную категорию и сразу увидите, по какой карте кэшбэк выше."
+        : "Save your monthly cashback categories. Before you pay, look up a category to see which card earns the most. The app is in Russian."}</p>
+      <DownloadButtons lang={lang} />
+      <p class="hero-footnote">
+        <SiteIcon name="lock" size={16} />
+        {ru ? "Без регистрации · Карты хранятся на телефоне" : "No sign-up · Cards stay on your phone"}
+      </p>
+    </div>
+    <CheckoutDemo lang={lang} />
+  </div>
+</section>
+<style>
+  .hero { padding-block: clamp(32px, 5vh, 68px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: 4%; }
+  .hero-copy { padding-bottom: 36px; }
+  .eyebrow { color: #04776f; font-size: 11px; margin-bottom: 20px; }
+  h1 { font-size: clamp(44px, 5.3vw, 74px); line-height: 1.02; margin-bottom: 24px; }
+  .hero-lede { color: var(--muted); font-size: clamp(17px, 1.45vw, 19px); line-height: 1.5; letter-spacing: -.015em; max-width: 448px; margin-bottom: 32px; text-wrap: pretty; }
+  .hero-footnote { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; margin: 16px 0 0; text-wrap: balance; }
+  .hero-footnote :global(svg) { color: #04776f; flex: none; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 0; }
+    .eyebrow { margin-bottom: 16px; font-size: 10px; }
+    h1 { font-size: clamp(37px, 12vw, 64px); margin-bottom: 18px; }
+    .hero-lede { font-size: 16px; margin-bottom: 24px; text-wrap: balance; }
+    .hero-footnote { font-size: clamp(11px, 3.2vw, 13px); margin-top: 12px; }
+  }
+</style>

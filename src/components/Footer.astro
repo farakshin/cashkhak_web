@@ -25,4 +25,15 @@ const { lang } = Astro.props;
       <span>© 2026 Cashkhak</span>
     </div>
   </div>
+  <details class="shell credits">
+    <summary>{lang === "ru" ? "Об обозначениях платформ" : "Platform credits"}</summary>
+    <p lang="en">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons</a> 3.0 Attribution License.</p>
+    <p lang="en">Android is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+  </details>
 </footer>
+<style>
+  .credits { font-size: 12px; color: var(--muted); margin-top: 20px; }
+  .credits summary { cursor: pointer; width: fit-content; }
+  .credits p { margin: 8px 0 0; max-width: 700px; }
+  .credits a { text-decoration: underline; }
+</style>

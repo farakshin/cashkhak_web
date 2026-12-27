@@ -146,6 +146,9 @@ const scenes = [
 </figure>
 <style>
 .demo { margin:0 auto; width:100%; max-width:620px; text-align:center; }
+@media (min-width: 901px) {
+  .demo { max-width: clamp(455px, calc(104vh - 220px), 620px); }
+}
 .stage { display:block; width:100%; height:auto; overflow:visible; }
 .place,.mark,.paid,.flash {opacity:0}
 .place,.mark,.rate,.paid,.ready,.flash {transition:opacity .32s, fill .3s}

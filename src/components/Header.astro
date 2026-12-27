@@ -1,6 +1,5 @@
 ---
-import DownloadButtons from "./DownloadButtons.astro";
-import { nav, site } from "../data/site";
+import { nav } from "../data/site";
 import { withBase } from "../lib/paths";
 
 interface Props {
@@ -9,8 +8,14 @@ interface Props {
 }
 
 const { lang, currentPath } = Astro.props;
-const items = nav[lang];
 const homeHref = withBase(lang === "ru" ? "/" : "/en/");
+const home = currentPath === "/" || currentPath === "/en/";
+const items = nav[lang].map(item => {
+  const active = currentPath === item.href;
+  return home && active
+    ? { href: "#how-it-works", label: lang === "ru" ? "Как это работает" : "How it works", active }
+    : { href: withBase(item.href), label: item.label, active };
+});
 const languagePath = lang === "ru"
   ? (currentPath === "/" ? "/en/" : `/en${currentPath}`)
   : (currentPath === "/en/" ? "/" : currentPath.replace(/^\/en/, "") || "/");
@@ -18,22 +23,24 @@ const languageHref = withBase(languagePath);
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href={homeHref} aria-label="Кэшхак — на главную">
+    <a class="brand" href={homeHref} aria-label={lang === "ru" ? "Кэшхак — на главную" : "Cashhack home"}>
       <img class="brand-icon" src={withBase("/cashkhak-app-icon.png")} width="30" height="30" alt="" />
       <span>кэшхак</span>
     </a>
     <nav class="desktop-nav" aria-label={lang === "ru" ? "Основная навигация" : "Main navigation"}>
       {items.map((item) => (
-        <a class:list={[{ active: currentPath === item.href }, "nav-link"]} href={withBase(item.href)}>{item.label}</a>
+        <a class:list={["nav-link", { active: item.active }]} href={item.href}>{item.label}</a>
       ))}
     </nav>
     <div class="header-actions">
       <a class="language-link" href={languageHref}>{lang === "ru" ? "EN" : "RU"}</a>
-      {currentPath === "/" || currentPath === "/en/" ? <DownloadButtons lang={lang} compact /> :
-      currentPath.endsWith("/android") ? <a class="nav-link" href="#google-play">Google Play</a> :
-      <a class="button button-small button-dark header-cta" href={site.appStoreUrl(lang)}>
-        {lang === "ru" ? "Скачать в App Store" : "Download on the App Store"}
-      </a>}
+      {currentPath.endsWith("/android") ? (
+        <a class="nav-link" href="#google-play">Google Play</a>
+      ) : (
+        <a class="button button-dark header-cta" href={home ? "#download" : homeHref + "#download"}>
+          {lang === "ru" ? "Скачать" : "Download"}
+        </a>
+      )}
     </div>
   </div>
 </header>

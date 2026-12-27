@@ -1,14 +1,15 @@
 ---
+import SiteIcon from "./SiteIcon.astro";
 interface Props {
   number: string;
-  icon: string;
+  icon: "cards" | "scan" | "widget" | "search";
   title: string;
   text: string;
 }
 const { number, icon, title, text } = Astro.props;
 ---
 <article class="feature-card">
-  <div class="feature-card-top"><span class="feature-number">{number}</span><span class="feature-icon">{icon}</span></div>
+  <div class="feature-card-top"><span class="feature-number">{number}</span><span class="feature-icon"><SiteIcon name={icon} /></span></div>
   <h3>{title}</h3>
   <p>{text}</p>
 </article>

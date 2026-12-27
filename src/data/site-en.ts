@@ -1,25 +1,25 @@
 export const featuresEn = [
   {
     number: "01",
-    icon: "▦",
+    icon: "cards" as const,
     title: "All cards at a glance",
     text: "Save each bank’s categories and find the card to use at checkout."
   },
   {
     number: "02",
-    icon: "◌",
+    icon: "scan" as const,
     title: "Import from a screenshot",
     text: "Pick a screenshot from your bank app — Cashkhak recognizes categories and percentages for you."
   },
   {
     number: "03",
-    icon: "↗",
+    icon: "widget" as const,
     title: "A widget on your Home Screen",
     text: "Current cashback is available without opening the app or digging through a list."
   },
   {
     number: "04",
-    icon: "⌕",
+    icon: "search" as const,
     title: "MCC reference",
     text: "Look up the merchant category for a transaction code. Your bank determines eligibility."
   }
