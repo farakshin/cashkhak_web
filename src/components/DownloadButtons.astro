@@ -1,0 +1,34 @@
+---
+import { site } from "../data/site";
+import { withBase } from "../lib/paths";
+
+interface Props { lang: "ru" | "en"; light?: boolean; compact?: boolean }
+const { lang, light = false, compact = false } = Astro.props;
+const ru = lang === "ru";
+---
+<div class:list={["downloads", { light, compact }]}>
+  <a class:list={["button", light ? "button-light" : "button-dark", {"button-small": compact, "header-cta": compact}]} href={site.appStoreUrl(lang)}>
+    {ru ? "Скачать в App Store" : "Download on the App Store"}{!compact && <span aria-hidden="true">↗</span>}
+  </a>
+  <a class:list={["button", "android", {"button-small": compact}]} href={withBase(ru ? "/android" : "/en/android")}>
+    {ru ? "Скачать для Android" : "Get it for Android"}{!compact && <span aria-hidden="true">→</span>}
+  </a>
+</div>
+
+<style>
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%; }
+  .downloads .button { padding-inline: 16px; gap: 10px; line-height: 1.3; text-align: center; }
+  .android { color: #04665e; background: var(--accent-soft); border-color: #b7e3db; }
+  .android:hover { background: #c3ede4; }
+  .light { justify-content: center; }
+  .light .android { color: #fff; background: #015955; border-color: #9edcd3; }
+  .light .android:hover { background: #014942; }
+  .compact .button { padding-inline: 12px; }
+  @media (max-width: 1050px) { .compact { display: none; } }
+  @media (max-width: 520px) {
+    .downloads:not(.compact) { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .downloads .button { padding: 9px 5px; font-size: 12px; gap: 4px; }
+    .downloads span { display: none; }
+  }
+  @media (max-width: 350px) { .downloads:not(.compact) { grid-template-columns: 1fr; } }
+</style>

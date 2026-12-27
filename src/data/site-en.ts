@@ -52,7 +52,7 @@ export const faqEn = [
   },
   {
     "question": "Which devices are supported?",
-    "answer": "iPhone running iOS 17 or later. The app interface is in Russian."
+    "answer": "An iPhone with iOS 17 or later, or a phone with Android 8.0 or later. The app interface is in Russian."
   }
 ];
 

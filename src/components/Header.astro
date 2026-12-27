@@ -1,4 +1,5 @@
 ---
+import DownloadButtons from "./DownloadButtons.astro";
 import { nav, site } from "../data/site";
 import { withBase } from "../lib/paths";
 
@@ -28,9 +29,11 @@ const languageHref = withBase(languagePath);
     </nav>
     <div class="header-actions">
       <a class="language-link" href={languageHref}>{lang === "ru" ? "EN" : "RU"}</a>
+      {currentPath === "/" || currentPath === "/en/" ? <DownloadButtons lang={lang} compact /> :
+      currentPath.endsWith("/android") ? <a class="nav-link" href="#google-play">Google Play</a> :
       <a class="button button-small button-dark header-cta" href={site.appStoreUrl(lang)}>
         {lang === "ru" ? "Скачать в App Store" : "Download on the App Store"}
-      </a>
+      </a>}
     </div>
   </div>
 </header>

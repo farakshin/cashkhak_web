@@ -1,20 +1,21 @@
 ---
+import DownloadButtons from "../components/DownloadButtons.astro";
 import Layout from "../components/Layout.astro";
 import CheckoutDemo from "../components/CheckoutDemo.astro";
 import FeatureCard from "../components/FeatureCard.astro";
 import FaqList from "../components/FaqList.astro";
-import { features, faq, site } from "../data/site";
+import { features, faq } from "../data/site";
 import { withBase } from "../lib/paths";
 ---
 <Layout currentPath="/">
   <section class="hero section-shell">
     <div class="shell hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Справочник кэшбэка для iPhone</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Справочник кэшбэка для iPhone и Android</p>
         <h1>Какой картой<br /><em>платить?</em></h1>
         <p class="hero-lede">В одном банке вы выбрали кэшбэк на продукты, в другом — на кафе, в третьем — на игрушки. Сохраните категории на месяц, чтобы у кассы сразу найти нужную карту.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href={site.appStoreUrl("ru")}>Скачать в App Store <span>↗</span></a>
+          <DownloadButtons lang="ru" />
           <a class="text-link" href="#how-it-works">Как это работает <span>↓</span></a>
         </div>
         <div class="hero-footnote"><span class="tiny-lock">⌁</span> Без регистрации · карты хранятся на устройстве</div>
@@ -55,16 +56,16 @@ import { withBase } from "../lib/paths";
   </section>
 
   <section class="section-shell privacy-section">
-    <div class="shell privacy-band"><div class="privacy-symbol">⌁</div><div><p class="section-kicker">Ваши данные — ваши</p><h2>Без доступа<br /><em>к счетам</em></h2><p>Карты хранятся на iPhone. Распознавание работает на устройстве. В версии 1.1.0 для отдельной вкладки «Выгодные карты» нужен интернет. Партнёрские предложения не влияют на сравнение ваших карт.</p></div><a class="button button-light" href={withBase("/privacy.html")}>О конфиденциальности <span>↗</span></a></div>
+    <div class="shell privacy-band"><div class="privacy-symbol">⌁</div><div><p class="section-kicker">Ваши данные — ваши</p><h2>Без доступа<br /><em>к счетам</em></h2><p>Карты хранятся на телефоне. Распознавание работает на устройстве. На iPhone в версии 1.1.0 для отдельной вкладки «Выгодные карты» нужен интернет. Партнёрские предложения не влияют на сравнение ваших карт.</p></div><a class="button button-light" href={withBase("/privacy.html")}>О конфиденциальности <span>↗</span></a></div>
   </section>
 
   <section class="section-shell faq-preview"><div class="shell narrow-shell"><div class="section-heading-row"><div><p class="section-kicker">Частые вопросы</p><h2>Есть вопрос?</h2></div><a class="text-link text-link-dark" href={withBase("/faq.html")}>Все вопросы <span>↗</span></a></div><FaqList items={faq.slice(0, 3)} /></div></section>
 
   <section class="section-shell final-cta" id="download">
     <div class="shell final-cta-inner">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Кэшхак для iPhone</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Кэшхак для iPhone и Android</p>
       <h2>Выбирайте карту<br /><em>с умом.</em></h2>
-      <a class="button button-light" href={site.appStoreUrl("ru")}>Скачать в App Store <span>↗</span></a>
+      <DownloadButtons lang="ru" light />
     </div>
   </section>
 </Layout>
