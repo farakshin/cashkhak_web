@@ -70,15 +70,15 @@ export const privacySectionsEn = [
     "paragraphs": [
       "The system picker shares the selected image with the app. Recognition runs on device without uploading the image or requesting access to the full photo library.",
       "You can review the email draft before sending it. It may include the subject, your comment and rating, and the app and operating system versions. If you send the email, the recipient will also see your email address. Hide balances, names and card details before selecting an image. Review all attachments and the recipient in the app you choose. If you use Share, your chosen service receives the files.",
-      "In version 1.1.0 for iOS and version 0.1.1 (2) for Android, analytics is off by default. With your consent, Cashkhak developer Ilshat Farakshin uses AppMetrica, a service provided by Yandex LLC, to evaluate features and identify difficulties during import. All features remain available if you decline.",
+      "Starting with version 1.1.0 for iOS and 0.1.1 for Android, analytics is off by default. With your consent, Cashkhak developer Ilshat Farakshin uses AppMetrica, a service provided by Yandex LLC, to evaluate features and identify difficulties during import. All features remain available if you decline.",
       "Support uses messages to respond and investigate issues. To request deletion of an email and attachments, write to support@cashhack.ru from the sending address. Removing local entries does not recall messages."
     ]
   },
   {
     "title": "Card Offers",
     "paragraphs": [
-      "Android versions 0.1.0 (1) and 0.1.1 (2) do not download bank offers.",
-      "In version 1.1.0 for iOS, opening Card Offers or checking availability requests a catalog over HTTPS. The server receives technical request information including your IP address. Saved cards, personal categories and screenshots are excluded. Location permission is not required.",
+      "Starting with version 0.1.5 on Android, the app periodically checks with the server whether Card Offers is available while the app is open. Earlier Android versions have this section disabled.",
+      "On iOS and Android, opening Card Offers or checking availability requests a catalog over HTTPS. The server receives technical request information including your IP address. Saved cards, personal categories and screenshots are excluded. Location permission is not required.",
       "An affiliate link opens an external website. The partner and bank may receive offer and placement identifiers, a manually selected region code and web request data. They may attribute clicks and applications for referral fees. The bank handles applications under its own policies.",
       "The reporting form receives a placement identifier and creative version. Include only information needed to review the issue."
     ]
@@ -88,9 +88,9 @@ export const privacySectionsEn = [
     "id": "app-analytics",
     "paragraphs": [
       "Version 1.0.0 for iOS and version 0.1.0 (1) for Android do not include an analytics module or send app usage statistics.",
-      "In version 1.1.0 for iOS and version 0.1.1 (2) for Android, analytics is off by default. The app sends the data listed below to AppMetrica, a service provided by Yandex LLC, only after you explicitly agree. Cashkhak developer Ilshat Farakshin uses these statistics to evaluate features and identify difficulties during import. All features remain available if you decline.",
+      "Starting with version 1.1.0 for iOS and 0.1.1 for Android, analytics is off by default. The app sends the data listed below to AppMetrica, a service provided by Yandex LLC, only after you explicitly agree. Cashkhak developer Ilshat Farakshin uses these statistics to evaluate features and identify difficulties during import. All features remain available if you decline.",
       "The app reports screen views, taps, list mode changes, card and category edits, monthly updates and import steps. Search events only indicate that a search took place and whether it returned results. For the widget, only opening the app from the widget is recorded. Widget installations and impressions are not counted.",
-      "For bank offers on iOS, we measure views, taps, opening offer details and passing a link to the system. Events include the placement code and ad creative version. Opening a link does not tell us whether you submitted an application.",
+      "For bank offers on iOS and Android, with your consent we measure views, taps, opening offer details and passing a link to the system. Events include the placement code and ad creative version. Opening a link does not tell us whether you submitted an application.",
       "The analytics module (SDK) processes device and installation identifiers, technical information about the device, operating system and app, session details and network information. Yandex can estimate your location from your IP address. These details can link actions on the same device. Yandex documentation describes servers in Russia and the European Union.",
       "Cashkhak excludes your saved cards, category names, rates, search terms, screenshots, recognized text and selected region from AppMetrica. It does not request device coordinates, use advertising identifiers (IDFA on iOS and AAID on Android) or combine activity with data from other apps for ad targeting.",
       "To give or withdraw consent, go to My Cards (Мои карты) → menu → Analytics (Аналитика). Your choice is saved on the device. Consent remains in effect until you withdraw it. Withdrawal stops new events from being sent. Turning analytics off or deleting the app does not automatically erase data already sent. To request access, correction or deletion, email support@cashhack.ru. Do not include card details."
